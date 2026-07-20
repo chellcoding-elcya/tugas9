@@ -1,0 +1,115 @@
+{
+  "info": {
+    "name": "Tugas 9 - Todo API (NestJS + MySQL + TypeORM)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000/api/v1/todos" }
+  ],
+  "item": [
+    {
+      "name": "1. Create Todo - Valid",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Belajar NestJS\",\n  \"description\": \"Mempelajari TypeORM dan MySQL\",\n  \"priority\": \"high\",\n  \"dueDate\": \"2026-07-10\"\n}"
+        },
+        "url": "{{baseUrl}}"
+      }
+    },
+    {
+      "name": "2. Create Todo - Invalid (title kosong)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"\",\n  \"priority\": \"high\"\n}"
+        },
+        "url": "{{baseUrl}}"
+      }
+    },
+    {
+      "name": "3. Create Todo - Invalid (priority salah)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Test priority\",\n  \"priority\": \"urgent\"\n}"
+        },
+        "url": "{{baseUrl}}"
+      }
+    },
+    {
+      "name": "4. Create Todo - Invalid (field asing / non-whitelisted)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Test field asing\",\n  \"randomField\": \"harusnya ditolak\"\n}"
+        },
+        "url": "{{baseUrl}}"
+      }
+    },
+    {
+      "name": "5. Get All Todos",
+      "request": { "method": "GET", "url": "{{baseUrl}}" }
+    },
+    {
+      "name": "6. Get Todos - Filter completed=true",
+      "request": { "method": "GET", "url": "{{baseUrl}}?completed=true" }
+    },
+    {
+      "name": "7. Get Todos - Filter completed=false",
+      "request": { "method": "GET", "url": "{{baseUrl}}?completed=false" }
+    },
+    {
+      "name": "8. Get Todo by ID - Valid",
+      "request": { "method": "GET", "url": "{{baseUrl}}/1" }
+    },
+    {
+      "name": "9. Get Todo by ID - Not Found (404)",
+      "request": { "method": "GET", "url": "{{baseUrl}}/9999" }
+    },
+    {
+      "name": "10. Get Todo by ID - Bad Request (id bukan angka)",
+      "request": { "method": "GET", "url": "{{baseUrl}}/abc" }
+    },
+    {
+      "name": "11. Update Todo - Valid",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"completed\": true\n}"
+        },
+        "url": "{{baseUrl}}/1"
+      }
+    },
+    {
+      "name": "12. Update Todo - Not Found (404)",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"completed\": true\n}"
+        },
+        "url": "{{baseUrl}}/9999"
+      }
+    },
+    {
+      "name": "13. Delete Todo - Valid",
+      "request": { "method": "DELETE", "url": "{{baseUrl}}/1" }
+    },
+    {
+      "name": "14. Delete Todo - Not Found (404)",
+      "request": { "method": "DELETE", "url": "{{baseUrl}}/9999" }
+    }
+  ]
+}
